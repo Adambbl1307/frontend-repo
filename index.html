@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>État du déploiement</title>
+<style>
+body{background:#edf3f7;color:#123046;font:17px/1.6 system-ui;margin:9vh auto;padding:1rem;max-width:38rem}
+main{background:white;border-radius:20px;padding:8%;box-shadow:0 12px 40px #18315212}
+small{color:#006958;font-weight:bold;letter-spacing:.14em}h1{line-height:1.15}
+button{color:white;background:#006958;padding:12px 22px;border:0;border-radius:9px;font:inherit;cursor:pointer}
+</style>
+<main><small>TP  /  INTÉGRATION CONTINUE</small><h1>État du déploiement</h1>
+<p>Nginx → API Java → PostgreSQL</p>
+<p id="result" role="status"></p><button onclick="check()">Vérifier la connexion</button></main>
+<script>
+async function check(){
+  const output=document.getElementById('result');
+  output.textContent='Vérification en cours…';
+  try {
+    const response=await fetch('/api/status',{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok || data.status!=='ok') throw Error();
+    output.textContent='Connexion réussie à la base '+data.database+' sur PostgreSQL '+data.postgres+'.';
+  } catch { output.textContent='Connexion impossible. Vérifiez les journaux du backend et de la base.'; }
+}
+check();
+</script></html>
